@@ -21,14 +21,22 @@
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "biomedical",
     "pubmed",
+    "bioinformatics",
+    "life-sciences",
     "literature-search",
-    "semantic-search"
+    "scientific-literature",
+    "semantic-search",
+    "hybrid-search"
   ],
   "author": "The Dream Lab Innovations (https://thedreamlabinnovations.com)",
   "homepage": "https://thedreamlabinnovations.com/rbai-scholar",
+  "bugs": {
+    "url": "https://github.com/Insightwithhari/rbai-scholar-mcp/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Insightwithhari/rbai-scholar-mcp.git"

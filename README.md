@@ -1,6 +1,8 @@
-# RBAi Scholar MCP server (local)
+# RBAi Scholar MCP server: PubMed and biomedical literature search for AI apps
 
-A small MCP server that runs on your own computer and lets an AI app search [RBAi Scholar](https://thedreamlabinnovations.com/rbai-scholar): more than 24 million biomedical journal abstracts, more than 20 million of them in PubMed, searched by meaning, by exact terms, or both at once.
+A small MCP server that runs on your own computer and lets an AI app search [RBAi Scholar](https://thedreamlabinnovations.com/rbai-scholar?utm_source=github&utm_medium=readme&utm_campaign=rbai-scholar-mcp): more than 24 million biomedical journal abstracts, more than 20 million of them in PubMed, searched by meaning, by exact terms, or both at once. It works in Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Kiro and other apps that start local MCP servers.
+
+How the search works, and how it compared with PubMed, OpenAlex and LitSense 2.0 in a benchmark, is in the preprint by Chaudhary and Chowhan (2026), [doi:10.64898/2026.11.26.769466](https://doi.org/10.64898/2026.11.26.769466).
 
 **What is open and what isn't.** This package is only a connector. It talks to your AI app over stdio, sends each tool call to the RBAi Scholar API with your own key, and hands the answer back. The search service itself is hosted by The Dream Lab Innovations and is closed source. This connector's code is open under the MIT licence.
 
@@ -9,7 +11,7 @@ A small MCP server that runs on your own computer and lets an AI app search [RBA
 ## What you need
 
 - [Node.js](https://nodejs.org) 18 or newer. The package has no other dependencies.
-- An RBAi Scholar key. Enter your email at https://thedreamlabinnovations.com/rbai-scholar#quickstart, type the code that arrives, and copy the key. It starts with `rbai_sk_` and works about a minute later.
+- An RBAi Scholar key. Enter your email on [the RBAi Scholar page](https://thedreamlabinnovations.com/rbai-scholar?utm_source=github&utm_medium=readme&utm_campaign=rbai-scholar-mcp#quickstart), type the code that arrives, and copy the key. It starts with `rbai_sk_` and works about a minute later.
 
 ## Add it to your app
 
@@ -89,6 +91,12 @@ The connector sends your queries and your key only to `scholar.thedreamlabinnova
 ## Development
 
 `npm test` starts the server without a key and checks the MCP handshake, the tool list, a keyless call and the protocol errors. It needs no network and spends no searches.
+
+## Related
+
+- [Insightwithhari/rbai-scholar](https://github.com/Insightwithhari/rbai-scholar) holds RBAi Scholar's API and MCP documentation, ready-made configurations for the hosted server, an agent skill, and the benchmark with its scorer.
+- [RBAi MCP Cloud](https://thedreamlabinnovations.com/mcp-cloud?utm_source=github&utm_medium=readme&utm_campaign=rbai-scholar-mcp) connects an AI app to 64 life-science databases, such as UniProt, the Protein Data Bank and ClinVar, through two tools.
+- [RBAi](https://rbai.thedreamlabinnovations.com/?utm_source=github&utm_medium=readme&utm_campaign=rbai-scholar-mcp) is the research workspace that uses RBAi Scholar for its literature work.
 
 ## Licence
 
