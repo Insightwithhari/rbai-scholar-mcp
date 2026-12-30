@@ -1,0 +1,2 @@
+# LF everywhere, so the shebang in index.mjs works when the package is packed on Windows.
+* text=auto eol=lf

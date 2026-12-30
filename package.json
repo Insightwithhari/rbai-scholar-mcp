@@ -1,0 +1,37 @@
+{
+  "name": "rbai-scholar-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server (stdio) for RBAi Scholar: search more than 24 million biomedical journal abstracts by meaning, by exact terms or both, with your own API key.",
+  "type": "module",
+  "bin": {
+    "rbai-scholar-mcp": "index.mjs"
+  },
+  "main": "index.mjs",
+  "files": [
+    "index.mjs",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "biomedical",
+    "pubmed",
+    "literature-search",
+    "semantic-search"
+  ],
+  "author": "The Dream Lab Innovations (https://thedreamlabinnovations.com)",
+  "homepage": "https://thedreamlabinnovations.com/rbai-scholar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Insightwithhari/rbai-scholar-mcp.git"
+  },
+  "license": "MIT"
+}
