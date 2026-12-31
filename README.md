@@ -15,6 +15,8 @@ How the search works, and how it compared with PubMed, OpenAlex and LitSense 2.0
 
 ## Add it to your app
 
+The package isn't on npm yet, so `npx` starts it straight from this GitHub repository, as the examples below show. Once it is on npm, `npx -y rbai-scholar-mcp` will work too.
+
 The server reads the key from the `RBAI_SCHOLAR_KEY` environment variable. Put the key in your app's configuration, never in a file you commit.
 
 **Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`~/.cursor/mcp.json`), **Kiro**, **Windsurf** and other apps that start local servers:
@@ -24,19 +26,19 @@ The server reads the key from the `RBAI_SCHOLAR_KEY` environment variable. Put t
   "mcpServers": {
     "rbai-scholar": {
       "command": "npx",
-      "args": ["-y", "rbai-scholar-mcp"],
+      "args": ["-y", "github:Insightwithhari/rbai-scholar-mcp"],
       "env": { "RBAI_SCHOLAR_KEY": "rbai_sk_your_key_here" }
     }
   }
 }
 ```
 
-On Windows, if the app can't find `npx`, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "rbai-scholar-mcp"]`.
+On Windows, if the app can't find `npx`, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "github:Insightwithhari/rbai-scholar-mcp"]`.
 
 **Claude Code:**
 
 ```bash
-claude mcp add rbai-scholar --env RBAI_SCHOLAR_KEY=rbai_sk_your_key_here -- npx -y rbai-scholar-mcp
+claude mcp add rbai-scholar --env RBAI_SCHOLAR_KEY=rbai_sk_your_key_here -- npx -y github:Insightwithhari/rbai-scholar-mcp
 ```
 
 **VS Code** (`.vscode/mcp.json`). VS Code asks for the key the first time, so it isn't written into the file:
@@ -50,7 +52,7 @@ claude mcp add rbai-scholar --env RBAI_SCHOLAR_KEY=rbai_sk_your_key_here -- npx 
     "rbai-scholar": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "rbai-scholar-mcp"],
+      "args": ["-y", "github:Insightwithhari/rbai-scholar-mcp"],
       "env": { "RBAI_SCHOLAR_KEY": "${input:rbai-scholar-key}" }
     }
   }
