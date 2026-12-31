@@ -1,4 +1,35 @@
-# RBAi Scholar MCP server: PubMed and biomedical literature search for AI apps
+<p align="center">
+  <img alt="The RBAi Scholar mark: an open book with a network of citation nodes" src="https://raw.githubusercontent.com/Insightwithhari/rbai-scholar-mcp/main/assets/rbai-scholar-logo.svg" width="96">
+</p>
+
+<h1 align="center">RBAi Scholar MCP server</h1>
+
+<p align="center"><b>PubMed and biomedical literature search for AI apps, from your own computer.</b></p>
+
+<!-- Each badge states one fact and links to the page that proves it. Star, fork and download counts are left out
+on purpose, and so is a CI badge, because GitHub Actions don't run on this account for now. -->
+<p align="center">
+  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-64748B"></a>
+  <a href="package.json"><img alt="Needs Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?logo=nodedotjs&logoColor=white"></a>
+  <a href="package.json"><img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-0B65C9"></a>
+  <a href="https://doi.org/10.64898/2026.11.26.769466"><img alt="bioRxiv preprint, DOI 10.64898/2026.11.26.769466" src="https://img.shields.io/badge/bioRxiv-10.64898%2F2026.11.26.769466-B31B1B"></a>
+  <a href="https://huggingface.co/spaces/thdi/rbai-scholar"><img alt="Try RBAi Scholar's search in a Hugging Face Space" src="https://huggingface.co/datasets/huggingface/badges/raw/main/open-in-hf-spaces-sm.svg"></a>
+  <!-- npm: once the package is published, add this badge here and change the npx lines below to npx -y rbai-scholar-mcp:
+  <a href="https://www.npmjs.com/package/rbai-scholar-mcp"><img alt="npm version" src="https://img.shields.io/npm/v/rbai-scholar-mcp?label=npm&color=0B65C9"></a> -->
+  <!-- Zenodo: if Zenodo is switched on for this repository too, add its concept DOI badge here, as rbai-cli's README does:
+  <a href="https://doi.org/10.5281/zenodo.NUMBER"><img alt="DOI 10.5281/zenodo.NUMBER" src="https://zenodo.org/badge/DOI/10.5281/zenodo.NUMBER.svg"></a> -->
+</p>
+
+<p align="center">
+  <a href="https://thedreamlabinnovations.com/rbai-scholar?utm_source=github&utm_medium=readme&utm_campaign=rbai-scholar-mcp#quickstart">Get a free key</a> ·
+  <a href="#add-it-to-your-app">Add it to your app</a> ·
+  <a href="#tools">Tools</a> ·
+  <a href="https://github.com/Insightwithhari/rbai-scholar">Docs and benchmark</a>
+</p>
+
+<p align="center">
+  <img alt="RBAi Scholar: 24.6 million biomedical abstracts, searched by meaning. 20M+ in PubMed. REST API and MCP server. Free API key, 20 searches a day." src="https://raw.githubusercontent.com/Insightwithhari/rbai-scholar-mcp/main/assets/rbai-scholar-card.png" width="720">
+</p>
 
 A small MCP server that runs on your own computer and lets an AI app search [RBAi Scholar](https://thedreamlabinnovations.com/rbai-scholar?utm_source=github&utm_medium=readme&utm_campaign=rbai-scholar-mcp): more than 24 million biomedical journal abstracts, more than 20 million of them in PubMed, searched by meaning, by exact terms, or both at once. It works in Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Kiro and other apps that start local MCP servers.
 
@@ -7,6 +38,32 @@ How the search works, and how it compared with PubMed, OpenAlex and LitSense 2.0
 **What is open and what isn't.** This package is only a connector. It talks to your AI app over stdio, sends each tool call to the RBAi Scholar API with your own key, and hands the answer back. The search service itself is hosted by The Dream Lab Innovations and is closed source. This connector's code is open under the MIT licence.
 
 **What it costs.** You need your own RBAi Scholar key. A free key gives 20 searches a day, and a Pro key 500. Each tool call is one search, and the allowance resets at 00:00 UTC (5:30 am in India). The connector holds no key of its own, keeps no cache and adds no limits, so your key's daily allowance on the server is the only limit.
+
+## What your app gets back
+
+Your AI app calls a tool, for example `search_corpus` with `{"query": "how do chaperones prevent protein aggregation", "topK": 3}`, and the connector hands back a list the app can read. Here is the start of that list for a search we ran on 31 December 2026, formatted by the connector's own code in `lib/scholar.mjs`. The abstracts and a note about publication years are left out:
+
+```text
+Query: how do chaperones prevent protein aggregation
+Mode: semantic
+Papers returned: 3
+Abstracts searched: 24610186
+Took (ms): 3745
+
+[1] Chaperone-like food components: from basic concepts to food applications
+    Ali Akbari, Fatemeh Bamdad, Jianping Wu (2018) · Food & Function
+    DOI: 10.1039/c7fo01902e · PMID: 29955734 · 21 citations · study types: review · similarity 75.7%
+
+[2] Protein Folding Assisted by Chaperones
+    Júlio C. Borges, Carlos H.I. Ramos (2005) · Protein and Peptide Letters
+    DOI: 10.2174/0929866053587165 · PMID: 15777275 · 188 citations · study types: review · similarity 79.6%
+
+[3] Aha1 Can Act as an Autonomous Chaperone to Prevent Aggregation of Stressed Proteins
+    Vishwadeepak Tripathi, Stefanie Darnauer, Nadine R. Hartwig, Wolfgang M.J. Obermann (2014) · Journal of Biological Chemistry
+    DOI: 10.1074/jbc.m114.590141 · PMID: 25378400 · 34 citations · open access (hybrid) · similarity 71.6%
+```
+
+The connector also asks the app to cite each paper by its DOI or PubMed ID, so that you can look each one up. RBAi Scholar keeps adding papers, so the same search can bring back a slightly different list later.
 
 ## What you need
 
@@ -102,4 +159,4 @@ The connector sends your queries and your key only to `scholar.thedreamlabinnova
 
 ## Licence
 
-MIT, for this connector's code. See [LICENSE](LICENSE). RBAi Scholar, the hosted service it calls, is closed source and has its own terms.
+MIT, for this connector's code. See [LICENSE](LICENSE). RBAi Scholar, the hosted service it calls, is closed source and has its own terms. The images in `assets/` (the RBAi Scholar logo, its link-preview card and the social preview) are The Dream Lab Innovations' brand images, and the MIT licence doesn't cover them.
