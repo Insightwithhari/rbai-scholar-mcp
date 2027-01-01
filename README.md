@@ -31,6 +31,11 @@ on purpose, and so is a CI badge, because GitHub Actions don't run on this accou
   <img alt="RBAi Scholar: 24.6 million biomedical abstracts, searched by meaning. 20M+ in PubMed. REST API and MCP server. Free API key, 20 searches a day." src="https://raw.githubusercontent.com/Insightwithhari/rbai-scholar-mcp/main/assets/rbai-scholar-card.png" width="720">
 </p>
 
+**Most people don't need this connector.** ChatGPT, Claude, Cursor and VS Code connect to RBAi Scholar's
+[hosted address](https://github.com/Insightwithhari/rbai-scholar#2-add-rbai-scholar-to-your-app),
+`https://scholar.thedreamlabinnovations.com/v1/mcp`, directly, with nothing to install. This connector is for apps
+that can start an MCP server on your own computer but can't connect to one by its address.
+
 A small MCP server that runs on your own computer and lets an AI app search [RBAi Scholar](https://thedreamlabinnovations.com/rbai-scholar?utm_source=github&utm_medium=readme&utm_campaign=rbai-scholar-mcp): more than 24 million biomedical journal abstracts, more than 20 million of them in PubMed, searched by meaning, by exact terms, or both at once. It works in Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Kiro and other apps that start local MCP servers.
 
 How the search works, and how it compared with PubMed, OpenAlex and LitSense 2.0 in a benchmark, is in the preprint by Chaudhary and Chowhan (2026), [doi:10.64898/2026.11.26.769466](https://doi.org/10.64898/2026.11.26.769466).
