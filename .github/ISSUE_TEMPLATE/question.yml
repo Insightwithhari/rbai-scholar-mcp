@@ -1,0 +1,27 @@
+name: Question
+description: Ask how to set up or use the connector.
+title: "Question: "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app is it about?
+      options:
+        - Claude Desktop or Claude Code
+        - Cursor, VS Code, Windsurf or Kiro
+        - Another MCP app
+        - Something else
+  - type: checkboxes
+    id: no-secrets
+    attributes:
+      label: Before you send
+      options:
+        - label: I haven't included an API key, a sign-in code or a token.
+          required: true

@@ -1,0 +1,56 @@
+name: Something didn't work
+description: The connector didn't start, a tool failed, or an answer looked wrong.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please don't paste an API key, a sign-in code or a token.
+        For a security problem, follow SECURITY.md instead of opening an issue.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app starts the connector?
+      options:
+        - Claude Desktop
+        - Claude Code
+        - Cursor
+        - VS Code
+        - Windsurf
+        - Kiro
+        - Another MCP app
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: How you start it, and your Node.js version
+      description: For example npx -y github:Insightwithhari/rbai-scholar-mcp, and what node --version prints.
+  - type: textarea
+    id: what-you-did
+    attributes:
+      label: What did you do?
+      description: The tool your app called and its input, or the question you asked.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened instead of what you expected?
+      description: Include the error message, if there was one.
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When did it happen?
+      description: Date and time, with your time zone. It helps us find it in our records.
+      placeholder: 1 Jan 2027, 14:30 IST
+  - type: checkboxes
+    id: no-secrets
+    attributes:
+      label: Before you send
+      options:
+        - label: I haven't included an API key, a sign-in code or a token.
+          required: true
